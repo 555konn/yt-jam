@@ -1,0 +1,16 @@
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+
+# YTMDesktop companion auth token (paired device credential)
+ytmusic-jam/bridge/data/
+
+# Dependencies
+node_modules/
+
+# Logs and OS cruft
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

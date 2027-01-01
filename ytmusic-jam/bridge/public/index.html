@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YTMusic Jam — 같이 듣기</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div id="lobby" class="screen">
+  <div class="card">
+    <h1>🎧 YTMusic Jam</h1>
+    <p class="subtitle">내 PC의 YouTube Music Desktop 앱을 친구들과 완전 동기화로 같이 듣기</p>
+
+    <div id="ytmCard" class="ytm-card">
+      <span id="ytmDot" class="dot"></span>
+      <span id="ytmStatusText">YTMDesktop 연결 확인 중...</span>
+      <button id="pairBtn" class="small hidden">페어링</button>
+    </div>
+    <div id="pairPanel" class="pair-panel hidden">
+      <p>YTMDesktop 앱에 뜨는 코드와 아래 코드를 비교하고, 앱에서 <b>허용(Allow)</b>을 눌러주세요.</p>
+      <div id="pairCode" class="pair-code">------</div>
+      <p class="pair-hint">앱에서 허용을 누를 때까지 기다리는 중...</p>
+    </div>
+
+    <label>닉네임</label>
+    <input id="nameInput" type="text" placeholder="예: 민수" maxlength="20" />
+
+    <div class="lobby-actions">
+      <button id="createBtn" class="primary">새 방 만들기</button>
+      <div class="divider">또는</div>
+      <div class="join-row">
+        <input id="codeInput" type="text" placeholder="방 코드 입력 (예: AB3XZ)" maxlength="5" />
+        <button id="joinBtn">참여하기</button>
+      </div>
+    </div>
+    <p id="lobbyError" class="error"></p>
+  </div>
+</div>
+
+<div id="room" class="screen hidden">
+  <header class="room-header">
+    <div>
+      <span class="room-code-label">방 코드</span>
+      <span id="roomCodeDisplay" class="room-code"></span>
+      <button id="copyLinkBtn" title="초대 링크 복사">🔗 초대 링크 복사</button>
+    </div>
+    <div class="status">
+      <span id="memberCount">1명 참여 중</span>
+      <span id="roleTag" class="tag">HOST</span>
+      <span id="ytmTag" class="tag">YTM ?</span>
+    </div>
+  </header>
+
+  <main class="room-main">
+    <section class="player-section">
+      <div class="my-ytm-panel">
+        <div class="panel-label">내 YTMDesktop에서 실제로 나오는 소리</div>
+        <div class="now-playing">
+          <div id="myThumb" class="np-thumb"></div>
+          <div class="np-info">
+            <div id="myTitle" class="np-title">YTMDesktop과 연결되지 않음</div>
+            <div id="myChannel" class="np-channel"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-now-playing">
+        <div class="panel-label">방의 재생 목표 (동기화 기준)</div>
+        <div class="now-playing">
+          <div id="npThumb" class="np-thumb"></div>
+          <div class="np-info">
+            <div id="npTitle" class="np-title">재생할 곡을 추가해 주세요</div>
+            <div id="npChannel" class="np-channel"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="prevBtn">⏮</button>
+          <button id="playPauseBtn" class="primary">▶</button>
+          <button id="nextBtn">⏭</button>
+          <div class="seek-row">
+            <span id="curTime">0:00</span>
+            <input id="seekBar" type="range" min="0" max="100" value="0" />
+            <span id="totTime">0:00</span>
+          </div>
+        </div>
+        <p class="host-hint" id="hostHint"></p>
+      </div>
+    </section>
+
+    <section class="queue-section">
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="노래 제목, 아티스트 검색..." />
+        <button id="searchBtn">검색</button>
+      </div>
+      <div id="searchResults" class="list search-results"></div>
+
+      <h3>재생목록 (<span id="queueCount">0</span>)</h3>
+      <div id="queueList" class="list queue-list"></div>
+    </section>
+  </main>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

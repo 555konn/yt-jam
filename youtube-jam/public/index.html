@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>YT Jam — 같이 듣기</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div id="lobby" class="screen">
+  <div class="card">
+    <div class="brand-mark">
+      <span class="brand-logo">▶</span>
+      <h1>YT Jam</h1>
+    </div>
+    <p class="subtitle">친구들과 완전 동기화로 같이 듣기</p>
+
+    <label>닉네임</label>
+    <input id="nameInput" type="text" placeholder="예: 민수" maxlength="20" />
+
+    <div class="lobby-actions">
+      <button id="createBtn" class="primary">새 방 만들기</button>
+      <div class="divider">또는</div>
+      <div class="join-row">
+        <input id="codeInput" type="text" placeholder="방 코드 입력 (예: AB3XZ)" maxlength="5" />
+        <button id="joinBtn">참여하기</button>
+      </div>
+    </div>
+    <p id="lobbyError" class="error"></p>
+  </div>
+</div>
+
+<div id="room" class="screen hidden">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo">▶</span>
+      <span class="brand-name">YT Jam</span>
+    </div>
+    <div class="room-info">
+      <span class="room-code-label">CODE</span>
+      <span id="roomCodeDisplay" class="room-code"></span>
+      <button id="copyLinkBtn" class="icon-btn" title="초대 링크 복사">🔗</button>
+    </div>
+    <div class="status-tags">
+      <span id="memberCount" class="pill">1명</span>
+      <span id="roleTag" class="pill role">HOST</span>
+      <span id="syncTag" class="pill sync-ok">SYNC OK</span>
+    </div>
+  </header>
+
+  <nav class="view-tabs">
+    <button class="view-tab active" data-view="home">홈</button>
+    <button class="view-tab" data-view="search">검색</button>
+    <button class="view-tab" data-view="queue">재생목록 <span id="queueCount" class="count-badge">0</span></button>
+  </nav>
+
+  <main class="content">
+    <section id="homeView" class="view">
+      <div id="googleBar" class="google-bar hidden">
+        <div class="google-bar-text">
+          <div id="googleBarTitle">Google 계정 연결</div>
+          <div id="googleBarSub" class="google-bar-sub">내 좋아요 음악과 플레이리스트를 불러옵니다</div>
+        </div>
+        <button id="googleConnectBtn">연결</button>
+        <button id="googleLogoutBtn" class="hidden">연결 해제</button>
+      </div>
+
+      <div id="moodChips" class="mood-chips"></div>
+
+      <div class="shelf hidden" id="shelfPlaylistsWrap">
+        <div class="shelf-head">
+          <div class="shelf-eyebrow" id="playlistsEyebrow">내 보관함</div>
+          <h2 class="shelf-title">내 플레이리스트</h2>
+        </div>
+        <div class="shelf-row" id="shelfPlaylists"></div>
+      </div>
+
+      <div class="shelf hidden" id="shelfLikedWrap">
+        <div class="shelf-head">
+          <div class="shelf-eyebrow">내 보관함</div>
+          <h2 class="shelf-title">좋아요 표시한 음악</h2>
+        </div>
+        <div class="shelf-row" id="shelfLiked"></div>
+      </div>
+
+      <div class="shelf" id="shelfListenAgainWrap">
+        <div class="shelf-head">
+          <div class="shelf-eyebrow" id="listenAgainEyebrow">나의 감상 기록</div>
+          <h2 class="shelf-title">다시 듣기</h2>
+        </div>
+        <div class="shelf-row" id="shelfListenAgain"></div>
+      </div>
+
+      <div class="shelf hidden" id="shelfSimilarWrap">
+        <div class="shelf-head">
+          <div class="shelf-eyebrow">SIMILAR TO</div>
+          <h2 class="shelf-title" id="similarTitle">—</h2>
+        </div>
+        <div class="shelf-row" id="shelfSimilar"></div>
+      </div>
+
+      <div class="shelf" id="shelfChartWrap">
+        <div class="shelf-head">
+          <h2 class="shelf-title">오늘의 인기곡</h2>
+        </div>
+        <div class="shelf-row" id="shelfChart"></div>
+      </div>
+    </section>
+
+    <section id="searchView" class="view hidden">
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="노래 제목, 아티스트 검색..." />
+        <button id="searchBtn" class="icon-btn" title="검색">🔍</button>
+      </div>
+      <div id="searchResults" class="track-list"></div>
+    </section>
+
+    <section id="queueView" class="view hidden">
+      <p class="section-hint">현재 곡과 비슷한 곡이 자동으로 채워집니다 (믹스).</p>
+      <div id="queueList" class="track-list"></div>
+    </section>
+  </main>
+
+  <footer class="player-bar">
+    <div class="seek-row">
+      <span id="curTime" class="time">0:00</span>
+      <input id="seekBar" type="range" min="0" max="100" value="0" />
+      <span id="totTime" class="time">0:00</span>
+    </div>
+    <div class="player-row">
+      <div class="np-info">
+        <div id="npThumb" class="np-thumb"></div>
+        <div class="np-text">
+          <div id="npTitle" class="np-title">재생할 곡을 추가해 주세요</div>
+          <div id="npChannel" class="np-channel"></div>
+        </div>
+      </div>
+      <div class="player-controls">
+        <button id="prevBtn" class="ctrl-btn" title="이전 곡">⏮</button>
+        <button id="playPauseBtn" class="ctrl-btn play" title="재생/일시정지">▶</button>
+        <button id="nextBtn" class="ctrl-btn" title="다음 곡">⏭</button>
+      </div>
+      <div class="player-extra">
+        <button id="muteBtn" class="icon-btn" title="음소거 전환">🔇</button>
+      </div>
+    </div>
+    <p class="host-hint" id="hostHint"></p>
+  </footer>
+
+  <div id="player"></div>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
